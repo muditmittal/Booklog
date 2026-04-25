@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Root variables ─────────────────────────────────────── */
+:root {
+  --c-purple: #7c3aed;
+  --c-purple-mid: #a855f7;
+  --c-purple-light: #ede9fe;
+  --c-purple-xlight: #f5f3ff;
+  --c-gold: #f59e0b;
+  --c-gold-light: #fef3c7;
+  --c-cyan: #0ea5e9;
+  --c-emerald: #10b981;
+  --c-rose: #f43f5e;
+  --c-text: #1e1b4b;
+  --c-muted: #64748b;
+  --c-bg: #f7f5ff;
+  --c-card: #ffffff;
+  --nav-h: 72px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ─── Reset / base ───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Nunito', system-ui, sans-serif;
+  background: var(--c-bg);
+  color: var(--c-text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Disable tap flash on mobile */
+* { -webkit-tap-highlight-color: transparent; }
+
+/* ─── App shell ──────────────────────────────────────────── */
+#root {
+  display: flex;
+  justify-content: center;
+  min-height: 100dvh;
+  background: #e9e3ff;
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  background: var(--c-bg);
+  box-shadow: 0 0 60px rgba(0,0,0,0.12);
+  overflow: hidden;
+}
+
+/* ─── Pages ──────────────────────────────────────────────── */
+.page {
+  min-height: 100dvh;
+  padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 8px);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+/* ─── Scrollbar hide ─────────────────────────────────────── */
+.no-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scroll::-webkit-scrollbar { display: none; }
+
+/* ─── Gradient text ──────────────────────────────────────── */
+.grad-text {
+  background: linear-gradient(135deg, var(--c-purple) 0%, var(--c-cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Cards ──────────────────────────────────────────────── */
+.card {
+  background: var(--c-card);
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba(124,58,237,0.08), 0 1px 4px rgba(0,0,0,0.04);
+}
+
+/* ─── Bottom nav ─────────────────────────────────────────── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  height: calc(var(--nav-h) + var(--safe-bottom));
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1.5px solid rgba(124,58,237,0.1);
+  box-shadow: 0 -4px 24px rgba(0,0,0,0.07);
+  z-index: 100;
+}
+
+/* ─── Search input ───────────────────────────────────────── */
+.search-input {
+  width: 100%;
+  padding: 13px 16px 13px 48px;
+  background: white;
+  border: 2px solid var(--c-purple-light);
+  border-radius: 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--c-text);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.search-input:focus {
+  border-color: var(--c-purple);
+  box-shadow: 0 0 0 4px rgba(124,58,237,0.12);
+}
+.search-input::placeholder { color: #a0aec0; font-weight: 600; }
+
+/* ─── Cover placeholder ──────────────────────────────────── */
+.cover-placeholder {
+  background: linear-gradient(135deg, var(--c-purple) 0%, var(--c-purple-mid) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 900;
+  font-size: 1.5rem;
+  overflow: hidden;
+}
+
+/* ─── Genre pill ─────────────────────────────────────────── */
+.genre-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  user-select: none;
+}
+.genre-pill:active { transform: scale(0.94); }
+
+/* ─── Star button ────────────────────────────────────────── */
+.star-btn {
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.68,-0.55,0.265,1.55);
+  user-select: none;
+}
+.star-btn:active { transform: scale(0.82); }
+
+/* ─── Badge glow ─────────────────────────────────────────── */
+.badge-glow {
+  box-shadow: 0 0 28px rgba(124,58,237,0.55);
+}
+
+/* ─── Shimmer skeleton ───────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(90deg, #ede9fe 0%, #ddd6fe 50%, #ede9fe 100%);
+  background-size: 400px 100%;
+  animation: shimmer 1.6s linear infinite;
+  border-radius: 12px;
+}
+
+/* ─── Progress bar ───────────────────────────────────────── */
+.progress-track {
+  height: 7px;
+  border-radius: 10px;
+  background: var(--c-purple-light);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--c-purple), var(--c-purple-mid));
+  transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ─── Status badge ───────────────────────────────────────── */
+.status-read    { background: #d1fae5; color: #065f46; }
+.status-reading { background: #dbeafe; color: #1e40af; }
+.status-want    { background: var(--c-purple-light); color: var(--c-purple); }
+
+/* ─── Animations ─────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounceIn {
+  0%   { transform: scale(0) rotate(-15deg); opacity: 0; }
+  55%  { transform: scale(1.18) rotate(5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg);  opacity: 1; }
+}
+
+@keyframes badgePop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  70%  { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+.anim-fade-up  { animation: fadeUp  0.4s ease-out both; }
+.anim-bounce-in { animation: bounceIn 0.55s cubic-bezier(0.68,-0.55,0.265,1.55) both; }
+.anim-badge-pop { animation: badgePop 0.5s cubic-bezier(0.68,-0.55,0.265,1.55) both; }
